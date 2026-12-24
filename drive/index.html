@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Google Drive — Familienarchiv</title>
+<title>Google Fotos — Familienarchiv</title>
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;
        font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
@@ -21,27 +21,27 @@
 </head>
 <body>
   <div class="card">
-    <div class="eye">Familienarchiv · Google Drive</div>
+    <div class="eye">Familienarchiv · Google Fotos</div>
     <h1 id="h">Frohe Weihnachten!</h1>
     <div class="pill" id="p">Link wird vorbereitet…</div>
-    <p id="t">Unsere digitalisierten Hi8-Familienaufnahmen werden gerade für <b>Google Drive</b> bereitgestellt und erscheinen in Kürze automatisch über genau diesen QR-Code.</p>
-    <a class="go" id="go" href="#">Jetzt in Google Drive öffnen ›</a>
-    <div class="small">Du hast selbst noch alte Hi8-/VHS-Kassetten oder Fotos? Meld dich gerne bei Kevin!</div>
+    <p id="t">Unsere digitalisierten Hi8-Familienaufnahmen (2001–2008) werden gerade für <b>Google Fotos</b> bereitgestellt und erscheinen in Kürze automatisch über genau diesen QR-Code.</p>
+    <a class="go" id="go" href="#">Jetzt in Google Fotos öffnen ›</a>
+    <div class="small">Dieser QR-Code bleibt dauerhaft gültig — neue Videos erscheinen hier automatisch.</div>
   </div>
 <script>
 fetch('../links.json?t=' + Date.now(), {cache:'no-store'})
   .then(r => r.json())
   .then(j => {
-    const url = (j && j.drive || '').trim();
+    const url = (j && (j.gphotos || j.drive) || '').trim();
     if (/^https:\/\//i.test(url)) {
       document.getElementById('p').textContent = 'Weiterleitung…';
-      document.getElementById('h').textContent = 'Familienvideos öffnen';
-      document.getElementById('t').textContent = 'Du wirst sofort zu Google Drive weitergeleitet.';
+      document.getElementById('h').textContent = 'Familienarchiv öffnen';
+      document.getElementById('t').textContent = 'Du wirst sofort zu Google Fotos weitergeleitet.';
       const a = document.getElementById('go');
       a.href = url; a.style.display = 'inline-block';
       window.location.replace(url);
     } else {
-      document.getElementById('p').textContent = 'Upload läuft — schau bald wieder rein';
+      document.getElementById('p').textContent = 'Upload läuft — schau gleich wieder rein';
     }
   })
   .catch(() => { document.getElementById('p').textContent = 'Gleich verfügbar — schau bald wieder rein'; });
