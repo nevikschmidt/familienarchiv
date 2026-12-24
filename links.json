@@ -1,5 +1,8 @@
 {
   "drive": "https://photos.icloud.com/shared/album/04e7fbhrYxl05hTqIN7CXMgwg",
   "icloud": "https://photos.icloud.com/shared/album/04e7fbhrYxl05hTqIN7CXMgwg",
-  "updated": "2026-12-24"
+  "updated": "2026-12-25",
+  "archiveEnc": "https://nevikschmidt.github.io/familienarchiv/archive.enc",
+  "archiveVer": "2026-12-25",
+  "archiveSha": "8d82c109476988eb"
 }
